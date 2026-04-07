@@ -1,0 +1,193 @@
+好的，我将仔细阅读您提供的文件，提取其中涉及的 R 语言知识点，并提供易于理解的示例。
+
+### R 语言知识点总结与示例
+
+#### 1. dplyr 包
+
+`dplyr` 是一个用于数据操作的强大 R 包，提供了一系列简洁的函数，用于数据过滤、排序、修改和选择。
+
+*   **`filter()`**:  选择行的子集。
+
+    ```R
+    # 安装 dplyr 包 (如果尚未安装)
+    # install.packages("dplyr")
+
+    # 加载 dplyr 包
+    library(dplyr)
+
+    # 创建一个示例数据框
+    df <- data.frame(
+      ID = 1:5,
+      Group = c("A", "B", "A", "C", "B"),
+      Value = c(10, 15, 20, 25, 30)
+    )
+
+    # 使用 filter() 选择 Group 为 "A" 的行
+    df_A <- filter(df, Group == "A")
+    print(df_A)
+    ```
+
+*   **`arrange()`**:  对数据框进行排序。
+
+    ```R
+    # 使用 arrange() 按 Value 列升序排序
+    df_sorted <- arrange(df, Value)
+    print(df_sorted)
+
+    # 使用 arrange() 按 Value 列降序排序
+    df_sorted_desc <- arrange(df, desc(Value))
+    print(df_sorted_desc)
+    ```
+
+*   **`mutate()`**:  创建新列或修改现有列。
+
+    ```R
+    # 使用 mutate() 创建一个新列 Value_Doubled，其值为 Value 的两倍
+    df_mutated <- mutate(df, Value_Doubled = Value * 2)
+    print(df_mutated)
+    ```
+
+*   **`select()`**:  选择列的子集。
+
+    ```R
+    # 使用 select() 选择 ID 和 Value 列
+    df_selected <- select(df, ID, Value)
+    print(df_selected)
+    ```
+
+*   **`distinct()`**:  去除重复行。
+
+    ```R
+    # 创建一个包含重复行的示例数据框
+    df_duplicated <- data.frame(
+      ID = c(1, 2, 2, 3),
+      Value = c(10, 15, 15, 20)
+    )
+
+    # 使用 distinct() 去除重复行
+    df_distinct <- distinct(df_duplicated)
+    print(df_distinct)
+    ```
+
+*   **`separate()`**:  将一个字符列分割成多个列。
+
+    ```R
+    # 安装 tidyr 包 (如果尚未安装)
+    # install.packages("tidyr")
+
+    # 加载 tidyr 包
+    library(tidyr)
+
+    # 创建一个包含姓名和年龄的示例数据框
+    df <- data.frame(
+      Name_Age = c("John_30", "Jane_25", "Mike_35")
+    )
+
+    # 使用 separate() 将 Name_Age 列分割成 Name 和 Age 列
+    df_separated <- separate(df, Name_Age, into = c("Name", "Age"), sep = "_")
+    print(df_separated)
+    ```
+
+*   **`unite()`**:  将多个列合并成一个列。
+
+    ```R
+    # 创建一个包含 Name 和 Age 列的示例数据框
+    df <- data.frame(
+      Name = c("John", "Jane", "Mike"),
+      Age = c(30, 25, 35)
+    )
+
+    # 使用 unite() 将 Name 和 Age 列合并成 Name_Age 列
+    df_united <- unite(df, Name_Age, Name, Age, sep = "_")
+    print(df_united)
+    ```
+
+#### 2. 处理缺失数据
+
+*   **`VIM::kNN()`**:  使用 k 最近邻算法填充缺失值。
+
+    ```R
+    # 安装 VIM 包 (如果尚未安装)
+    # install.packages("VIM")
+
+    # 加载 VIM 包
+    library(VIM)
+
+    # 创建一个包含缺失值的示例数据框
+    df <- data.frame(
+      ID = 1:5,
+      Value = c(10, NA, 20, NA, 30)
+    )
+
+    # 使用 kNN() 填充缺失值
+    df_imputed <- kNN(df)
+    print(df_imputed)
+    ```
+
+#### 3. 统计建模
+
+*   **`stats::lm()`**:  拟合线性模型。
+*   **`stats::predict()`**:  使用线性模型进行预测。
+
+    ```R
+    # 创建示例数据
+    x <- c(1, 2, 3, 4, 5)
+    y <- c(2, 4, 5, 4, 5)
+
+    # 拟合线性模型
+    model <- lm(y ~ x)
+
+    # 打印模型摘要
+    summary(model)
+
+    # 预测新值
+    new_x <- data.frame(x = c(6, 7))
+    predictions <- predict(model, newdata = new_x)
+    print(predictions)
+    ```
+
+#### 4. 离群值检测
+
+*   **`outliers::grubbs.test()`**:  执行 Grubbs 检验以检测离群值。
+*   **`EnvStats::rosnerTest()`**:  执行 Rosner 检验以检测离群值。
+
+    ```R
+    # 安装 outliers 包 (如果尚未安装)
+    # install.packages("outliers")
+
+    # 加载 outliers 包
+    library(outliers)
+
+    # 创建一个包含离群值的示例向量
+    data <- c(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 100)
+
+    # 执行 Grubbs 检验
+    grubbs.test(data)
+
+    # 安装 EnvStats 包 (如果尚未安装)
+    # install.packages("EnvStats")
+
+    # 加载 EnvStats 包
+    library(EnvStats)
+
+    # 执行 Rosner 检验
+    rosnerTest(data)
+    ```
+
+*   **`stats::kmeans()`**:  执行 K 均值聚类。
+
+    ```R
+    # 创建示例数据
+    data <- data.frame(
+      x = c(1, 2, 3, 4, 5, 6, 7, 8, 9, 10),
+      y = c(1, 2, 3, 4, 5, 6, 7, 8, 9, 10)
+    )
+
+    # 执行 K 均值聚类
+    kmeans_result <- kmeans(data, centers = 2)
+
+    # 打印聚类结果
+    print(kmeans_result)
+    ```
+
+希望这些示例能够帮助您理解 R 语言在数据清洗中的应用。
